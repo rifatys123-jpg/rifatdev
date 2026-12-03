@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RifatDev. — Portofolio Pribadi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          colors: {
+            dark: {
+              950: '#070a0d',
+              900: '#0b0f13',
+              800: '#111820',
+              700: '#18222d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f13;
+      color: #f8fafc;
+    }
+    .emerald-glow {
+      box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 12px 30px -12px rgba(16, 185, 129, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-dark-900/80 backdrop-blur-md border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#beranda" class="text-xl font-extrabold tracking-tight text-white">
+        Rifat<span class="text-emerald-400">Dev.</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a>
+        <a href="#tentang" class="hover:text-emerald-400 transition-colors">Tentang</a>
+        <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#proyek" class="hover:text-emerald-400 transition-colors">Proyek</a>
+        <a href="#kontak" class="hover:text-emerald-400 transition-colors">Kontak</a>
+        <a href="#blog" class="hover:text-emerald-400 transition-colors">Blog</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-dark-800 hover:text-emerald-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-dark-800 border-b border-slate-800 px-5 py-4 space-y-3 text-sm font-medium text-slate-300">
+      <a href="#beranda" class="block hover:text-emerald-400">Beranda</a>
+      <a href="#tentang" class="block hover:text-emerald-400">Tentang</a>
+      <a href="#skills" class="block hover:text-emerald-400">Skills</a>
+      <a href="#proyek" class="block hover:text-emerald-400">Proyek</a>
+      <a href="#kontak" class="block hover:text-emerald-400">Kontak</a>
+      <a href="#blog" class="block hover:text-emerald-400">Blog</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="pt-28 pb-20 md:pt-36 md:pb-28 px-5 relative overflow-hidden">
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center relative z-10">
+      <!-- Left Text -->
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Mahasiswa Teknik Informatika • UNISKA
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+          Halo, Saya <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Rifat</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+          Pengembang Web, Penggiat Jaringan Komputer &amp; Linux Server asal Banjarbaru. Fokus membangun antarmuka web modern yang bersih, sistem terstruktur, serta infrastruktur jaringan yang andal.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#proyek" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20">
+            Lihat Proyek
+          </a>
+          <a href="#kontak" class="px-6 py-3 rounded-xl bg-dark-800 hover:bg-dark-700 text-white border border-slate-700/80 font-semibold text-sm transition-all">
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Profile Photo -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm">
+          <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-emerald-500/40 via-teal-400/20 to-transparent blur-md"></div>
+          <div class="relative rounded-2xl overflow-hidden bg-dark-800 border border-slate-700/80 emerald-glow aspect-square">
+            <img
+              id="profileImg"
+              src="1000407000_3.jpg"
+              alt="Foto Profil Rifat"
+              class="w-full h-full object-cover object-top"
+              onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Saya -->
+  <section id="tentang" class="py-20 px-5 border-t border-slate-800/60 bg-dark-950/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">Profil Singkat</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Tentang Saya</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Code Card -->
+        <div class="lg:col-span-6 rounded-2xl bg-dark-800 border border-slate-800 overflow-hidden shadow-xl">
+          <div class="px-4 py-3 bg-dark-900 border-b border-slate-800 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">rifat.config.js</span>
+          </div>
+          <pre class="p-5 text-xs sm:text-sm font-mono leading-relaxed text-slate-300 overflow-x-auto"><code><span class="text-emerald-400">const</span> <span class="text-teal-300">rifat</span> = {
+  nama: <span class="text-amber-300">"Rifat"</span>,
+  domisili: <span class="text-amber-300">"Banjarbaru, Kalimantan Selatan"</span>,
+  kampus: <span class="text-amber-300">"Universitas Islam Kalimantan (UNISKA)"</span>,
+  jurusan: <span class="text-amber-300">"Teknik Informatika"</span>,
+  minat: [
+    <span class="text-amber-300">"Web Development"</span>,
+    <span class="text-amber-300">"Jaringan Komputer"</span>,
+    <span class="text-amber-300">"Linux &amp; Ubuntu Server"</span>
+  ],
+  status: <span class="text-emerald-400">"Terbuka untuk Kolaborasi"</span>
+};</code></pre>
+        </div>
+
+        <!-- Bio & Education -->
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-slate-300 leading-relaxed">
+            Saya adalah mahasiswa <strong class="text-white">Teknik Informatika di UNISKA</strong> yang memiliki ketertarikan kuat pada pengembangan aplikasi web modern, administrasi sistem berbasis Linux/Ubuntu, serta infrastruktur jaringan komputer.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            Berbekal latar belakang pendidikan kejuruan telekomunikasi di <strong class="text-slate-200">SMK Telkom Banjarbaru</strong>, saya terbiasa menggabungkan pemahaman teknis jaringan dengan pembuatan antarmuka digital yang fungsional dan rapi.
+          </p>
+
+          <div class="pt-2">
+            <button onclick="toggleEduModal(true)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-emerald-500/40 text-emerald-400 text-sm font-semibold transition-all">
+              <span>Riwayat Pendidikan</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Technologies -->
+  <section id="skills" class="py-20 px-5 border-t border-slate-800/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">Keahlian Teknis</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Skills &amp; Technologies</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Skill 1 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+            &lt;/&gt;
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">HTML5 &amp; CSS3</h3>
+          <p class="text-sm text-slate-400">Semantic HTML, Responsive Layout, Tailwind CSS &amp; UI Modern.</p>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+            JS
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">JavaScript</h3>
+          <p class="text-sm text-slate-400">DOM Manipulation, ES6+, REST API Integration &amp; Interaktivitas Web.</p>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Jaringan Komputer</h3>
+          <p class="text-sm text-slate-400">LAN/T568B, MikroTik, Subnetting, Routing &amp; Switching dasar.</p>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+            $_
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Linux &amp; Ubuntu</h3>
+          <p class="text-sm text-slate-400">Ubuntu Server, Command Line (CLI), Bash Scripting &amp; Manajemen Paket.</p>
+        </div>
+
+        <!-- Skill 5 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+            Git
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Git &amp; GitHub</h3>
+          <p class="text-sm text-slate-400">Version Control, Repository Management &amp; Deployment Vercel.</p>
+        </div>
+
+        <!-- Skill 6 -->
+        <div class="p-6 rounded-2xl bg-dark-800/90 border border-slate-800 card-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold mb-4">
+            Kt
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">Android Dasar</h3>
+          <p class="text-sm text-slate-400">Kotlin, Activity/Fragment Lifecycle, JSON &amp; SQLite/Room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek Terpilih -->
+  <section id="proyek" class="py-20 px-5 border-t border-slate-800/60 bg-dark-950/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">Karya &amp; Eksperimen</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Proyek Terpilih</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article class="p-6 rounded-2xl bg-dark-800 border border-slate-800 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Web App</span>
+              <span class="text-xs font-mono text-slate-500">2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Sistem Rekap Presensi &amp; Nilai Kelas</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              Dashboard pengelolaan data kehadiran 16 pertemuan dan pembagian kelompok presentasi mahasiswa Teknik Informatika secara terstruktur.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">HTML5</span>
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">JavaScript</span>
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">Spreadsheet</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="p-6 rounded-2xl bg-dark-800 border border-slate-800 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Networking</span>
+              <span class="text-xs font-mono text-slate-500">2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Topologi Jaringan &amp; Konfigurasi Ubuntu Server</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              Implementasi server lokal berbasis Ubuntu CLI untuk layanan web internal, pengaturan IP statis, serta manajemen hak akses pengguna.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">Ubuntu Server</span>
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">Bash</span>
+            <span class="px-2.5 py-1 rounded bg-dark-900 border border-slate-700/70">LAN T568B</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="py-20 px-5 border-t border-slate-800/60">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">Terhubung</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Kontak</h2>
+      <p class="text-slate-400 max-w-xl mx-auto mb-12">
+        Tertarik berdiskusi mengenai pengembangan web, jaringan komputer, atau kolaborasi proyek? Hubungi saya melalui informasi di bawah ini.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-5 text-left">
+        <!-- Email Card -->
+        <div class="p-5 rounded-2xl bg-dark-800 border border-slate-800 flex items-center justify-between gap-4 card-hover">
+          <div>
+            <p class="text-xs text-slate-400 mb-1">Email</p>
+            <p id="emailText" class="text-sm sm:text-base font-semibold text-white">rifat.dev@email.com</p>
+          </div>
+          <button onclick="copyText('rifat.dev@email.com', this)" class="px-3.5 py-2 rounded-xl bg-dark-900 hover:bg-emerald-500 hover:text-slate-950 border border-slate-700 text-xs font-semibold text-emerald-400 transition-all">
+            Salin
+          </button>
+        </div>
+
+        <!-- WhatsApp Card -->
+        <div class="p-5 rounded-2xl bg-dark-800 border border-slate-800 flex items-center justify-between gap-4 card-hover">
+          <div>
+            <p class="text-xs text-slate-400 mb-1">WhatsApp</p>
+            <p class="text-sm sm:text-base font-semibold text-white">+62 812-3456-7890</p>
+          </div>
+          <button onclick="copyText('+62 812-3456-7890', this)" class="px-3.5 py-2 rounded-xl bg-dark-900 hover:bg-emerald-500 hover:text-slate-950 border border-slate-700 text-xs font-semibold text-emerald-400 transition-all">
+            Salin
+          </button>
+        </div>
+
+        <!-- Lokasi Card -->
+        <div class="p-5 rounded-2xl bg-dark-800 border border-slate-800 card-hover">
+          <p class="text-xs text-slate-400 mb-1">Lokasi</p>
+          <p class="text-sm sm:text-base font-semibold text-white">Banjarbaru, Kalimantan Selatan</p>
+        </div>
+
+        <!-- Kampus Card -->
+        <div class="p-5 rounded-2xl bg-dark-800 border border-slate-800 card-hover">
+          <p class="text-xs text-slate-400 mb-1">Institusi</p>
+          <p class="text-sm sm:text-base font-semibold text-white">UNISKA — Teknik Informatika</p>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex justify-center gap-4 mt-10">
+        <a href="https://github.com/rifatys123-jpg" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-dark-800 hover:border-emerald-500/50 border border-slate-800 text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-all">
+          GitHub
+        </a>
+        <a href="#beranda" class="px-5 py-2.5 rounded-xl bg-dark-800 hover:border-emerald-500/50 border border-slate-800 text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-all">
+          Instagram
+        </a>
+        <a href="#beranda" class="px-5 py-2.5 rounded-xl bg-dark-800 hover:border-emerald-500/50 border border-slate-800 text-sm font-semibold text-slate-200 hover:text-emerald-400 transition-all">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section id="blog" class="py-20 px-5 border-t border-slate-800/60 bg-dark-950/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2">Catatan Teknis</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Blog &amp; Artikel</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="p-6 rounded-2xl bg-dark-800 border border-slate-800 card-hover">
+          <p class="text-xs font-mono text-emerald-400 mb-2">Linux &amp; Ubuntu • 5 Menit Baca</p>
+          <h3 class="text-lg font-bold text-white mb-2">Perintah Dasar Terminal Ubuntu untuk Pemula</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Panduan ringkas navigasi direktori, manajemen hak akses file, dan pembaruan paket pada sistem operasi Ubuntu.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-dark-800 border border-slate-800 card-hover">
+          <p class="text-xs font-mono text-emerald-400 mb-2">Jaringan • 4 Menit Baca</p>
+          <h3 class="text-lg font-bold text-white mb-2">Standar Pengkabelan LAN Straight T568B</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Urutan warna kabel UTP standar T568B serta tips crimping konektor RJ45 agar koneksi jaringan stabil tanpa packet loss.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-5 border-t border-slate-800/80 text-center text-sm text-slate-500">
+    <p>&copy; 2026 <span class="text-slate-300 font-semibold">RifatDev.</span> Dibuat di Banjarbaru.</p>
+  </footer>
+
+  <!-- Modal Riwayat Pendidikan -->
+  <div id="eduModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-5">
+    <div class="bg-dark-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Riwayat Pendidikan</h3>
+        <button onclick="toggleEduModal(false)" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-4 border-l-2 border-emerald-500/40 pl-4">
+        <div>
+          <p class="text-xs font-mono text-emerald-400">Saat Ini</p>
+          <h4 class="font-bold text-white">Universitas Islam Kalimantan (UNISKA)</h4>
+          <p class="text-xs text-slate-400">S1 Teknik Informatika • Banjarbaru</p>
+        </div>
+        <div>
+          <p class="text-xs font-mono text-slate-400">SMK</p>
+          <h4 class="font-bold text-white">SMK Telkom Banjarbaru</h4>
+          <p class="text-xs text-slate-400">Kejuruan Telekomunikasi &amp; Jaringan</p>
+        </div>
+        <div>
+          <p class="text-xs font-mono text-slate-400">SMP</p>
+          <h4 class="font-bold text-white">SMP IT Robbani Banjarbaru</h4>
+        </div>
+        <div>
+          <p class="text-xs font-mono text-slate-400">SD</p>
+          <h4 class="font-bold text-white">SDN 2 Komet Banjarbaru</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Modal Pendidikan
+    function toggleEduModal(show) {
+      const modal = document.getElementById('eduModal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Copy Contact Text
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
